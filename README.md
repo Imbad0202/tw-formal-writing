@@ -137,10 +137,13 @@ Codex 預設自動載入 `AGENTS.md` 的上限是 32 KiB，而完整單檔超過
 project_doc_max_bytes = 262144
 ```
 
-### Gemini Gems
+### Gemini Skills（網頁版）
 
-1. 前往 [Gemini](https://gemini.google.com) → Gems → 新建 Gem
-2. 依當下介面提供的容量使用完整單檔；若指示欄位容納不下，改採精簡版，並在介面支援時附上 `STANDALONE.md` 作為參考檔。完整內容會隨版本增加，不保證可直接貼入所有平台的指示欄位。
+1. 下載[正式 v1.5.2 發行檔](https://github.com/Imbad0202/tw-formal-writing/releases/download/v1.5.2/tw-formal-writing-skill-v1.5.2.zip)，不要選 GitHub 的 Source code ZIP。
+2. 解壓後，在 [Gemini](https://gemini.google.com) 選 **Customize → Skills → Create → Upload**，上傳內層 `tw-formal-writing/` 資料夾。`SKILL.md` 必須在所選資料夾根目錄；保留 `references/`、`examples/` 和完整授權。
+3. 如果上傳器明確拒絕無副檔名的 `LICENSE`，只在上傳副本改名為 `LICENSE.txt`，保留全文，不改原發行檔。
+
+參閱 Google 的[匯入說明](https://support.google.com/gemini/answer/18977944)和[各帳戶轉換時程](https://support.google.com/gemini/answer/18560919)。此步驟不影響 Gemini CLI。
 
 ## 注意事項
 
