@@ -59,7 +59,7 @@ v1.3.0：規範內容的批次補強，對照《文書處理手冊》112 年版�
 | `LITE.md` | 精簡摘要 | ChatGPT GPTs Instructions（有字數限制） |
 | `STANDALONE.md` | 完整單檔 | 檔案上傳（含6個附錄與品質檢核） |
 | `SKILL.md` + `references/` | 多檔案 | Claude Code 等支援多檔案的工具 |
-| `skill.zip`（[Releases](https://github.com/Imbad0202/tw-formal-writing/releases) 附件） | 打包 | claude.ai / cowork 等可上傳 skill 包者 |
+| `skill.zip`（[Releases](https://github.com/Imbad0202/tw-formal-writing/releases) 附件） | 打包 | claude.ai / cowork / Gemini 網頁版等可上傳 skill 包者 |
 
 > **跨 vendor 入口**：根目錄的 `AGENTS.md` / `GEMINI.md`（內容即 `STANDALONE.md` 完整單檔）供 Codex / Gemini 等 CLI 直接讀取；`.claude-plugin/` 下的 `plugin.json` 與 `marketplace.json` 讓本 repo 同時是 Claude Code plugin 與 plugin marketplace，可用 `/plugin marketplace add` 直接安裝。一份內容、多種入口。
 
@@ -139,9 +139,11 @@ project_doc_max_bytes = 262144
 
 ### Gemini Skills（網頁版）
 
+前提：你的 Gemini 帳戶要已開放 Skills。Google 先開放 18 歲以上的個人帳戶，公司與學校帳戶依 Google 公布的時程陸續開放；尚未開放時，可改用上方的 Gemini CLI 方式。以下選單名稱以英文介面為準。
+
 1. 下載[正式 v1.5.2 發行檔](https://github.com/Imbad0202/tw-formal-writing/releases/download/v1.5.2/tw-formal-writing-skill-v1.5.2.zip)，不要選 GitHub 的 Source code ZIP。
-2. 解壓後，在 [Gemini](https://gemini.google.com) 選 **Customize → Skills → Create → Upload**，上傳內層 `tw-formal-writing/` 資料夾。`SKILL.md` 必須在所選資料夾根目錄；保留 `references/`、`examples/` 和完整授權。
-3. 如果上傳器明確拒絕無副檔名的 `LICENSE`，只在上傳副本改名為 `LICENSE.txt`，保留全文，不改原發行檔。
+2. 解壓後，在 [Gemini](https://gemini.google.com) 選 **Customize → Skills → Create → Upload**，上傳 `tw-formal-writing/` 資料夾，也就是直接包含 `SKILL.md` 的那一層（解壓工具若多包了一層外框資料夾，請選裡面那一個）。保留 `references/`、`examples/` 和完整授權。
+3. 如果上傳器明確拒絕無副檔名的 `LICENSE`，只在要上傳的那一份改名為 `LICENSE.txt`，保留全文即可。
 
 參閱 Google 的[匯入說明](https://support.google.com/gemini/answer/18977944)和[各帳戶轉換時程](https://support.google.com/gemini/answer/18560919)。此步驟不影響 Gemini CLI。
 
