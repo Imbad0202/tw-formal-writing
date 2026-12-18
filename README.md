@@ -59,11 +59,11 @@ v1.3.0：規範內容的批次補強，對照《文書處理手冊》112 年版�
 | `LITE.md` | 精簡摘要 | ChatGPT GPTs Instructions（有字數限制） |
 | `STANDALONE.md` | 完整單檔 | 檔案上傳（含6個附錄與品質檢核） |
 | `SKILL.md` + `references/` | 多檔案 | Claude Code 等支援多檔案的工具 |
-| `skill.zip`（[Releases](https://github.com/Imbad0202/tw-formal-writing/releases) 附件） | 打包 | claude.ai / cowork / Gemini 網頁版等可上傳 skill 包者 |
+| `tw-formal-writing-skill-vX.Y.Z.zip`（[Releases](https://github.com/Imbad0202/tw-formal-writing/releases) 附件） | 打包 | claude.ai / cowork / Gemini 網頁版等可上傳 skill 包者 |
 
 > **跨 vendor 入口**：根目錄的 `AGENTS.md` / `GEMINI.md`（內容即 `STANDALONE.md` 完整單檔）供 Codex / Gemini 等 CLI 直接讀取；`.claude-plugin/` 下的 `plugin.json` 與 `marketplace.json` 讓本 repo 同時是 Claude Code plugin 與 plugin marketplace，可用 `/plugin marketplace add` 直接安裝。一份內容、多種入口。
 
-> **給貢獻者**：`references/` 是規範的單一真實來源。`STANDALONE.md`、`skills/tw-formal-writing/`、`AGENTS.md` / `GEMINI.md` 皆由 `scripts/build.py` 自動生成，**請勿手動編輯**——改規範請改 `references/` 後跑 `python3 scripts/build.py` 重新生成。`LITE.md` 是手動維護的有損壓縮版，但 `scripts/check_consistency.py` 會檢查它沒漏掉關鍵規則錨點。發布用的 `skill.zip` 由 `python3 scripts/package.py` 以純 Python 打包（`SKILL.md` + `references/` + `examples/` + `LICENSE`，頂層資料夾 `tw-formal-writing/`）；`--check` 只驗清單不寫檔、`--release` 打包後自動建 GitHub Release。CI 會 gate 這幾項（含打包清單齊全）。
+> **給貢獻者**：`references/` 是規範的單一真實來源。`STANDALONE.md`、`skills/tw-formal-writing/`、`AGENTS.md` / `GEMINI.md` 皆由 `scripts/build.py` 自動生成，**請勿手動編輯**——改規範請改 `references/` 後跑 `python3 scripts/build.py` 重新生成。`LITE.md` 是手動維護的有損壓縮版，但 `scripts/check_consistency.py` 會檢查它沒漏掉關鍵規則錨點。發布用的 `tw-formal-writing-skill-vX.Y.Z.zip` 由 `python3 scripts/package.py` 以純 Python 打包（`SKILL.md` + `references/` + `examples/` + `LICENSE`，頂層資料夾 `tw-formal-writing/`）；`--check` 只驗清單不寫檔、`--release` 打包後自動建 GitHub Release。CI 會 gate 這幾項（含打包清單齊全）。
 
 ## 匯入方式
 
