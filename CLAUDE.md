@@ -34,7 +34,7 @@ references/              ← SSOT（唯一手動編輯處）
 SKILL.md                  ← Claude Code 入口（多檔案模式，執行期讀 references/）
 .claude-plugin/plugin.json      ← Claude Code plugin manifest
 .claude-plugin/marketplace.json ← 本 repo 自身即 plugin marketplace 的清單
-dist/*.zip                ← claude.ai / cowork 上傳用打包（gitignore，由 build 產）
+dist/*.zip                ← claude.ai / cowork 上傳用打包（gitignore，由 package.py 產）
 ```
 
 各版本的分工：
@@ -49,10 +49,10 @@ dist/*.zip                ← claude.ai / cowork 上傳用打包（gitignore，�
 ## 常用指令
 
 ```bash
-# 改完 references/ 後重新生成 STANDALONE.md 與 skills/（必跑，否則 CI fail）
+# 改完 references/ 後重新生成 STANDALONE.md、skills/ 與 AGENTS.md / GEMINI.md（必跑，否則 CI fail）
 python3 scripts/build.py
 
-# 只檢查兩項生成產物是否為最新，不寫檔（CI 用）
+# 只檢查三項生成產物是否為最新，不寫檔（CI 用）
 python3 scripts/build.py --check
 
 # 完整一致性檢查：生成產物是否最新 + LITE 錨點是否齊 + 五處 version 是否一致 + 打包清單
@@ -65,7 +65,7 @@ CI（`.github/workflows/consistency.yml`）在每個 PR 和 push to main 跑 `ch
 
 1. 改 `references/` 裡對應的 reference 檔（規範內容的唯一入口）。
 2. 若改的是關鍵規則（涉及 `LITE_ANCHORS` 涵蓋的項目），**同步更新 `LITE.md`**——它是手動維護的，build 不會碰它。
-3. 跑 `python3 scripts/build.py` 重新生成 `STANDALONE.md` 與 `skills/tw-formal-writing/`。
+3. 跑 `python3 scripts/build.py` 重新生成 `STANDALONE.md`、`skills/tw-formal-writing/` 與 `AGENTS.md` / `GEMINI.md`。
 4. 跑 `python3 scripts/check_consistency.py` 確認全過。
 
 常見陷阱：只改了 `references/` 忘了 rebuild → `--check` fail；改了關鍵規範但沒動 LITE → LITE 錨點雖在但內容過時（錨點檢查抓不到、需人工留意）。
