@@ -8,10 +8,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 內容架構：單一真實來源 → 多入口
 
-規範的唯一真實來源是 `references/`。所有對外版本都從它衍生，**改規範一律改 `references/`**，不要直接編對外檔。
+規範的唯一真實來源是 `references/`。所有對外版本都從它衍生，**改規範一律改 `references/`**，不要直接編對外檔。唯一例外是 `LITE.md`：它不由 build 生成，關鍵規則有變時要另外手動同步。
 
 ```
-references/              ← SSOT（唯一手動編輯處）
+references/              ← SSOT（規範內容只在這裡改；LITE.md 另需手動同步）
   _header.md               類別判斷 / 三個把關 / 共通原則 / 互動流程（STANDALONE 的頭部）
   official-letter.md       類別1 政府公文（《公文程式條例》《文書處理手冊》）
   terminology-tables.md    公文用語詳細對照表
@@ -49,7 +49,7 @@ dist/*.zip                ← claude.ai / cowork 上傳用打包（gitignore，�
 ## 常用指令
 
 ```bash
-# 改完 references/ 後重新生成 STANDALONE.md、skills/ 與 AGENTS.md / GEMINI.md（必跑，否則 CI fail）
+# 改完 references/*.md、SKILL.md 或 examples/*.md（不含子目錄）後重新生成 STANDALONE.md、skills/ 與 AGENTS.md / GEMINI.md（必跑，否則 CI fail）
 python3 scripts/build.py
 
 # 只檢查三項生成產物是否為最新，不寫檔（CI 用）
@@ -68,7 +68,7 @@ CI（`.github/workflows/consistency.yml`）在每個 PR 和 push to main 跑 `ch
 3. 跑 `python3 scripts/build.py` 重新生成 `STANDALONE.md`、`skills/tw-formal-writing/` 與 `AGENTS.md` / `GEMINI.md`。
 4. 跑 `python3 scripts/check_consistency.py` 確認全過。
 
-常見陷阱：只改了 `references/` 忘了 rebuild → `--check` fail；改了關鍵規範但沒動 LITE → LITE 錨點雖在但內容過時（錨點檢查抓不到、需人工留意）。
+常見陷阱：改了 `references/*.md`、`SKILL.md` 或 `examples/*.md` 忘了 rebuild → `--check` fail；改了關鍵規範但沒動 LITE → LITE 錨點雖在但內容過時（錨點檢查抓不到、需人工留意）。
 
 ## 版本號的五處同步點
 
