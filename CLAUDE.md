@@ -49,7 +49,7 @@ dist/*.zip                ← claude.ai / cowork 上傳用打包（gitignore，�
 ## 常用指令
 
 ```bash
-# 改完 references/、SKILL.md 或 examples/ 後重新生成 STANDALONE.md、skills/ 與 AGENTS.md / GEMINI.md（必跑，否則 CI fail）
+# 改完 references/*.md、SKILL.md 或 examples/*.md（不含子目錄）後重新生成 STANDALONE.md、skills/ 與 AGENTS.md / GEMINI.md（必跑，否則 CI fail）
 python3 scripts/build.py
 
 # 只檢查三項生成產物是否為最新，不寫檔（CI 用）
@@ -68,7 +68,7 @@ CI（`.github/workflows/consistency.yml`）在每個 PR 和 push to main 跑 `ch
 3. 跑 `python3 scripts/build.py` 重新生成 `STANDALONE.md`、`skills/tw-formal-writing/` 與 `AGENTS.md` / `GEMINI.md`。
 4. 跑 `python3 scripts/check_consistency.py` 確認全過。
 
-常見陷阱：改了 `references/`、`SKILL.md` 或 `examples/` 忘了 rebuild → `--check` fail；改了關鍵規範但沒動 LITE → LITE 錨點雖在但內容過時（錨點檢查抓不到、需人工留意）。
+常見陷阱：改了 `references/*.md`、`SKILL.md` 或 `examples/*.md` 忘了 rebuild → `--check` fail；改了關鍵規範但沒動 LITE → LITE 錨點雖在但內容過時（錨點檢查抓不到、需人工留意）。
 
 ## 版本號的五處同步點
 
