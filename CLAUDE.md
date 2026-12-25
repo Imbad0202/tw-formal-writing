@@ -7,8 +7,8 @@
 - 規範內容只在 `references/` 改。`SKILL.md` 只有類別判斷與載入指引，規範不放進去。
 - `STANDALONE.md`、`AGENTS.md`、`GEMINI.md` 與 `skills/tw-formal-writing/` 由 `python3 scripts/build.py` 產生，沒有手改的內容。`references/`、`SKILL.md` 或 `examples/*.md` 有改，產物就跟著重產。
 - `AGENTS.md` 與 `GEMINI.md` 是 Codex、Gemini CLI 的讀取入口，內容就是 `STANDALONE.md`。
-- 產物是實體複本，不是 symlink。使用者都用 `git clone` 安裝，Windows 的 git 預設 `core.symlinks=false`，symlink 會變成一行路徑文字，模型讀不到規範。
-- `LITE.md` 是手動維護的壓縮版，給有字數限制的 ChatGPT GPTs 用。`check_consistency.py` 的 `LITE_ANCHORS` 查得到關鍵規則不見，查不到內容過時；這些規則有變動時，`LITE.md` 也一起更新。
+- 產物是實體複本，不是 symlink。plugin 與 CLI 的安裝都是 `git clone`，Windows 的 git 預設 `core.symlinks=false`，symlink 會變成一行路徑文字，模型讀不到規範。
+- `LITE.md` 是手動維護的壓縮版，給有字數限制的 ChatGPT GPTs 用。`check_consistency.py` 的 `LITE_ANCHORS` 只查每條關鍵規則還有沒有一個關鍵字在，查不出規則不完整或過時；這些規則有變動時，`LITE.md` 也一起更新。
 - 單檔版會把跨檔指涉改寫成附錄指涉，見 `build.py` 的 `APPENDICES` 與 `CROSS_REF_FIXES`。
 
 ## 檢查
